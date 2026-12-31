@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2026 Wrapped — Gallery, Aura Farm, Video & Music</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne (Display), Inter (Body), Space Mono (Stats/UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Fonts & Theme Variables */
+        :root {
+            --cyber-lime: #B8FF2C;
+            --electric-cobalt: #1E40FF;
+            --hot-magenta: #FF2A85;
+            --obsidian: #07070A;
+        }
+        .font-display { font-family: 'Syne', sans-serif; }
+        .font-mono-stat { font-family: 'Space Mono', monospace; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--obsidian);
+            color: #FFFFFF;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ambient Glow Animations */
+        @keyframes driftGlow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(35px, -30px) scale(1.1); }
+            66% { transform: translate(-25px, 25px) scale(0.92); }
+        }
+        .glow-orb-1 {
+            animation: driftGlow 14s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(184, 255, 44, 0.22) 0%, transparent 70%);
+        }
+        .glow-orb-2 {
+            animation: driftGlow 18s ease-in-out infinite reverse;
+            background: radial-gradient(circle, rgba(255, 42, 133, 0.25) 0%, transparent 70%);
+        }
+        .glow-orb-3 {
+            animation: driftGlow 22s ease-in-out infinite 2s;
+            background: radial-gradient(circle, rgba(30, 64, 255, 0.25) 0%, transparent 70%);
+        }
+
+        /* Floating Micro-Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-slow { animation: floatSlow 4s ease-in-out infinite; }
+
+        /* Spinning Vinyl Disc */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-disc {
+            animation: spinVinyl 7s linear infinite;
+            animation-play-state: paused;
+        }
+        .is-playing .vinyl-disc {
+            animation-play-state: running;
+        }
+
+        /* Animated Waveform / Equalizer Bars */
+        @keyframes barBounce {
+            0%, 100% { height: 18%; opacity: 0.5; }
+            50% { height: 100%; opacity: 1; }
+        }
+        .wave-bar {
+            width: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, var(--electric-cobalt), var(--hot-magenta), var(--cyber-lime));
+            height: 20%;
+            transition: height 0.25s ease;
+        }
+        .is-playing .wave-bar {
+            animation: barBounce 0.8s ease-in-out infinite;
+        }
+
+        /* Subtle Dot Grid Background */
+        .dot-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+
+        /* Hide scrollbars cleanly for thumbnail strip */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Drag-over highlight */
+        .drag-active {
+            border-color: var(--cyber-lime) !important;
+            box-shadow: 0 0 0 3px rgba(184, 255, 44, 0.25);
+        }
+    </style>
+</head>
+<body class="w-full min-h-screen dot-grid relative selection:bg-[#B8FF2C] selection:text-black">
+
+    <!-- Ambient Full-Viewport Background Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="glow-orb-1 absolute -top-32 -left-32 w-[45vw] h-[45vw] min-w-[300px] min-h-[300px] rounded-full blur-[90px]"></div>
+        <div class="glow-orb-2 absolute top-1/3 -right-32 w-[45vw] h-[45vw] min-w-[300px] min-h-[300px] rounded-full blur-[100px]"></div>
+        <div class="glow-orb-3 absolute -bottom-32 left-1/4 w-[50vw] h-[50vw] min-w-[300px] min-h-[300px] rounded-full blur-[110px]"></div>
+    </div>
+
+    <!-- Sticky Glass Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#07070A]/75 backdrop-blur-xl">
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <span class="w-8 h-8 rounded-xl bg-[#B8FF2C] text-black font-display font-extrabold text-sm flex items-center justify-center group-hover:rotate-6 transition">
+                    26
+                </span>
+                <span class="font-display font-bold tracking-tight text-base sm:text-lg">WRAPPED</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-xs font-mono-stat uppercase tracking-widest text-zinc-300">
+                <a href="#hero" class="hover:text-[#B8FF2C] transition">Intro</a>
+                <a href="#gallery" class="hover:text-[#B8FF2C] transition">Gallery</a>
+                <a href="#aura-farm" class="hover:text-[#B8FF2C] transition">Aura Farm</a>
+                <a href="#video-of-year" class="hover:text-sky-300 transition">Video of the Year</a>
+                <a href="#music" class="hover:text-[#FF2A85] transition">Songs</a>
+                <a href="#singers" class="hover:text-[#B8FF2C] transition">Fav Singers</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- =================================================================
+         SECTION 1: HERO / 2026 WRAPPED INTRO (FULL-SCREEN 100vh)
+         ================================================================= -->
+    <section id="hero" class="relative z-10 w-full min-h-screen flex flex-col justify-center items-center text-center px-5 pt-24 pb-14">
+        <div class="w-full max-w-6xl mx-auto flex flex-col items-center">
+            <!-- Status Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md mb-6 float-slow">
+                <span class="w-2 h-2 rounded-full bg-[#B8FF2C] animate-pulse"></span>
+                <span class="font-mono-stat text-[11px] sm:text-xs uppercase tracking-[0.2em] text-zinc-200">Official Annual Recap • Vol. 2026</span>
+            </div>
+
+            <!-- Main Bold Display Headline -->
+            <h1 class="font-display font-extrabold text-[clamp(3.2rem,11vw,9.5rem)] leading-[0.88] tracking-tighter bg-gradient-to-r from-[#B8FF2C] via-white to-[#FF2A85] bg-clip-text text-transparent">
+                2026<br/>WRAPPED
+            </h1>
+
+            <p class="mt-6 text-sm sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
+                No cluttered collages, no tiny frames. Every defining memory, a favorite day at Aura Farm, and the anthem that owned every repeat.
+            </p>
+
+            <!-- Hero Quick Action Buttons -->
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+                <a href="#gallery" class="px-7 py-3.5 rounded-full bg-[#B8FF2C] hover:brightness-110 text-black font-display font-extrabold text-sm sm:text-base tracking-wide flex items-center gap-2 shadow-[0_0_30px_rgba(184,255,44,0.3)] transition active:scale-95">
+                    <span>EXPLORE GALLERY</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a href="#music" class="px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm sm:text-base tracking-wide flex items-center gap-2 backdrop-blur-md transition active:scale-95">
+                    <i data-lucide="music" class="w-4 h-4 text-[#FF2A85]"></i>
+                    <span>TOP TRACK: TERE NAAM</span>
+                </a>
+            </div>
+
+            <!-- Quick Hero Metrics Strip -->
+            <div class="mt-14 w-full max-w-3xl grid grid-cols-3 gap-3 sm:gap-6">
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 sm:p-5 backdrop-blur-md">
+                    <p id="heroMemoryCount" class="font-mono-stat text-2xl sm:text-3xl font-bold text-[#B8FF2C]">75</p>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 mt-1">Photos in Gallery</p>
+                </div>
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 sm:p-5 backdrop-blur-md">
+                    <p class="font-mono-stat text-2xl sm:text-3xl font-bold text-[#FF2A85]">#1</p>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 mt-1">Tere Naam • Anirudh</p>
+                </div>
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 sm:p-5 backdrop-blur-md">
+                    <p class="font-mono-stat text-2xl sm:text-3xl font-bold text-sky-400">365</p>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 mt-1">Days Unfiltered</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 2: CINEMATIC FULL-WIDTH GALLERY SHOWCASE (NO COLLAGE GRID)
+         ================================================================= -->
+    <section id="gallery" class="relative z-10 w-full min-h-screen flex flex-col justify-center px-4 sm:px-8 lg:px-12 py-20">
+        <div class="w-full max-w-[1400px] mx-auto flex flex-col gap-6">
+
+            <!-- Section Header -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <p class="font-mono-stat text-xs uppercase tracking-[0.22em] text-[#B8FF2C]">Cinematic Gallery Showcase</p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-1">2026 Memory Gallery</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="text-xs text-zinc-400 hidden md:inline">Use <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200 font-mono-stat">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200 font-mono-stat">→</kbd> keys or swipe</span>
+                    <button onclick="openLightbox()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold flex items-center gap-1.5 transition">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        <span>Full Lightbox</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Full-Aspect-Ratio Stage (Drag & Drop Supported) -->
+            <div id="galleryStage"
+                 class="relative w-full h-[58vh] sm:h-[65vh] min-h-[360px] max-h-[760px] rounded-3xl overflow-hidden bg-zinc-950/90 border border-white/15 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.85)] flex items-center justify-center group select-none"
+                 ondragover="handleDragOver(event)"
+                 ondragleave="handleDragLeave(event)"
+                 ondrop="handleDrop(event)">
+
+                <!-- Current Photo (object-contain so zero cropping, full aspect ratio) -->
+                <img id="stageImage"
+                     src=""
+                     alt="Memory Showcase"
+                     onclick="openLightbox()"
+                     class="max-w-full max-h-full w-auto h-auto object-contain transition-all duration-300 cursor-zoom-in" />
+
+                <!-- Previous / Next Controls -->
+                <button onclick="prevMemory()" aria-label="Previous Memory"
+                        class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/60 hover:bg-[#B8FF2C] hover:text-black border border-white/15 backdrop-blur-md flex items-center justify-center transition shadow-xl">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+                <button onclick="nextMemory()" aria-label="Next Memory"
+                        class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-black/60 hover:bg-[#B8FF2C] hover:text-black border border-white/15 backdrop-blur-md flex items-center justify-center transition shadow-xl">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Top-Left Counter Badge -->
+                <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/65 border border-white/15 backdrop-blur-md font-mono-stat text-xs text-zinc-200">
+                    <span id="stageCounter" class="text-[#B8FF2C]">01</span> / <span id="stageTotal">75</span>
+                </div>
+
+                <!-- Bottom Gradient Caption Overlay -->
+                <div class="absolute bottom-0 left-0 right-0 px-5 sm:px-8 py-4 sm:py-5 bg-gradient-to-t from-black/90 via-black/50 to-transparent flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <h3 id="stageTitle" class="font-display text-xl sm:text-2xl font-bold">Memory 01</h3>
+                        <p id="stageCaption" class="text-xs sm:text-sm text-zinc-300">Choose a memory below to view it.</p>
+                    </div>
+                    <span class="font-mono-stat text-[10px] uppercase tracking-widest text-zinc-400">Click image for lightbox</span>
+                </div>
+            </div>
+
+            <!-- Interactive Thumbnail Strip & Dots -->
+            <div class="flex flex-col gap-3">
+                <div id="thumbnailStrip" class="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto no-scrollbar py-1">
+                    <!-- Thumbnails injected by JS -->
+                </div>
+                <div id="dotIndicators" class="flex items-center justify-center gap-2">
+                    <!-- Page indicators injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3: AURA FARM MEMORIES
+         ================================================================= -->
+    <section id="aura-farm" class="relative z-10 w-full px-4 sm:px-8 lg:px-12 py-20">
+        <div class="w-full max-w-[1400px] mx-auto flex flex-col gap-6">
+            <div>
+                <p class="font-mono-stat text-xs uppercase tracking-[0.22em] text-[#B8FF2C]">Peak AURA</p>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-1">Aura Farm</h2>
+                <p class="text-sm sm:text-base text-zinc-400 mt-3 max-w-2xl">Five snapshots from the Aura Farm memories.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+                    <img src="Aura%20Farm/17917689429252164.jpg" alt="Aura Farm memory 1" loading="lazy" class="w-full aspect-[4/5] object-cover" />
+                    <figcaption class="px-3 py-2.5 font-mono-stat text-[10px] uppercase tracking-widest text-zinc-300">Aura Farm • 01</figcaption>
+                </figure>
+                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+                    <img src="Aura%20Farm/36072.jpeg" alt="Aura Farm memory 2" loading="lazy" class="w-full aspect-[4/5] object-cover" />
+                    <figcaption class="px-3 py-2.5 font-mono-stat text-[10px] uppercase tracking-widest text-zinc-300">Aura Farm • 02</figcaption>
+                </figure>
+                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+                    <img src="Aura%20Farm/IMG20260101215406.jpg" alt="Aura Farm memory 3" loading="lazy" class="w-full aspect-[4/5] object-cover" />
+                    <figcaption class="px-3 py-2.5 font-mono-stat text-[10px] uppercase tracking-widest text-zinc-300">Aura Farm • 03</figcaption>
+                </figure>
+                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+                    <img src="Aura%20Farm/IMG_2575.jpg" alt="Aura Farm memory 4" loading="lazy" class="w-full aspect-[4/5] object-cover" />
+                    <figcaption class="px-3 py-2.5 font-mono-stat text-[10px] uppercase tracking-widest text-zinc-300">Aura Farm • 04</figcaption>
+                </figure>
+                <figure class="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
+                    <img src="Aura%20Farm/IMG-20250624-WA0021.jpg" alt="Aura Farm memory 5" loading="lazy" class="w-full aspect-[4/5] object-cover" />
+                    <figcaption class="px-3 py-2.5 font-mono-stat text-[10px] uppercase tracking-widest text-zinc-300">Aura Farm • 05</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 4: VIDEO OF THE YEAR
+         ================================================================= -->
+    <section id="video-of-year" class="relative z-10 w-full px-4 sm:px-8 lg:px-12 py-20">
+        <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-5">
+                <p class="font-mono-stat text-xs uppercase tracking-[0.22em] text-sky-300">2026 Highlight Reel</p>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-1">Video of the Year</h2>
+                <p class="text-sm sm:text-base text-zinc-400 mt-4">Press play and relive the moment.</p>
+            </div>
+            <div class="lg:col-span-7 overflow-hidden rounded-3xl border border-white/15 bg-black shadow-[0_30px_90px_-20px_rgba(0,0,0,0.85)]">
+                <video controls playsinline preload="metadata" class="w-full max-h-[75vh]">
+                    <source src="Video%20of%20the%20year/VID-20260331-WA0003.mp4" type="video/mp4" />
+                    Your browser does not support embedded video playback.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 5: SONGS OF THE YEAR (ORDERED #1 - #4) WITH REAL PLAYBACK
+         ================================================================= -->
+    <section id="music" class="relative z-10 w-full min-h-screen flex items-center justify-center px-4 sm:px-8 lg:px-12 py-24">
+        <div id="musicCard" class="w-full max-w-6xl rounded-[36px] border border-white/15 bg-gradient-to-br from-[#190924]/90 via-[#0C0C14]/95 to-[#081529]/90 backdrop-blur-2xl p-6 sm:p-10 lg:p-14 shadow-[0_40px_100px_-25px_rgba(255,42,133,0.28)]">
+
+            <!-- Hidden HTML5 Audio Element for Real Song Playback -->
+            <audio id="songAudio" preload="none"></audio>
+            <!-- Hidden Local Audio File Input (optional full-track upload per song) -->
+            <input type="file" id="localAudioInput" accept="audio/*" class="hidden" onchange="handleLocalAudioUpload(event)" />
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left: Vinyl Record / Album Art Visual -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-zinc-950 border-4 border-white/10 shadow-[0_0_70px_rgba(255,42,133,0.3)] flex items-center justify-center vinyl-disc">
+                        <!-- Concentric Vinyl Grooves -->
+                        <div class="w-[82%] h-[82%] rounded-full border border-white/10 flex items-center justify-center">
+                            <div class="relative w-[78%] h-[78%] rounded-full border border-white/10 flex items-center justify-center bg-gradient-to-tr from-[#1E40FF] via-[#FF2A85] to-[#B8FF2C] p-2 text-center overflow-hidden">
+                                <img id="vinylArtwork" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover rounded-full opacity-90" />
+                                <div id="vinylOverlay" class="relative z-10 w-full h-full rounded-full bg-zinc-950/75 border border-white/25 flex flex-col items-center justify-center px-3 backdrop-blur-[1px]">
+                                    <span id="vinylRank" class="font-mono-stat text-[10px] tracking-[0.2em] text-[#B8FF2C] uppercase">#1 Track</span>
+                                    <span id="vinylTitle" class="font-display font-extrabold text-base sm:text-lg leading-tight mt-1 uppercase">TERE<br/>NAAM</span>
+                                    <span id="vinylArtist" class="text-[10px] text-zinc-300 mt-1 line-clamp-1">Anirudh</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Track Details, Equalizer Visualizer & Controls -->
+                <div class="lg:col-span-7 flex flex-col gap-5 text-center lg:text-left">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF2A85]/15 border border-[#FF2A85]/35 text-[#FF2A85] font-mono-stat text-[11px] uppercase tracking-widest mb-4">
+                            <i data-lucide="disc-3" class="w-3.5 h-3.5"></i>
+                            <span id="nowPlayingBadge">Songs of the Year • #1 of 4</span>
+                        </div>
+                        <h2 id="nowPlayingTitle" class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                            One Sun One Moon
+                        </h2>
+                        <p id="nowPlayingArtist" class="text-base sm:text-xl text-zinc-300 font-medium mt-2">
+                            Anirudh Ravichander, M.S Krsna & Super Subu
+                        </p>
+                        <p id="nowPlayingAlbum" class="text-xs sm:text-sm text-zinc-400 mt-1 font-mono-stat">
+                            Jailer 2 (2026) • Tamil
+                        </p>
+                    </div>
+
+                    <!-- Listening Vibe & Source Status Pills -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                        <span id="audioStatusPill" class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-[#B8FF2C]">
+                            Loading audio preview...
+                        </span>
+                        <span id="nowPlayingTag" class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-sky-300">
+                            On Repeat All Year
+                        </span>
+                    </div>
+
+                    <!-- Animated Equalizer / Waveform Visualizer -->
+                    <div class="w-full h-16 sm:h-20 rounded-2xl bg-black/50 border border-white/10 px-4 flex items-end justify-between gap-1.5 overflow-hidden py-3" id="waveformContainer">
+                        <!-- 20 bars generated by JS -->
+                    </div>
+
+                    <!-- Playback Progress Bar -->
+                    <div class="space-y-2">
+                        <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden cursor-pointer" onclick="seekTrack(event)">
+                            <div id="trackProgressFill" class="h-full w-0 rounded-full bg-gradient-to-r from-[#1E40FF] via-[#FF2A85] to-[#B8FF2C] transition-all duration-150"></div>
+                        </div>
+                        <div class="flex justify-between font-mono-stat text-[11px] text-zinc-400">
+                            <span id="trackCurrentTime">0:00</span>
+                            <span id="trackTotalTime">0:30</span>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                        <button onclick="prevTrack()" aria-label="Previous Song"
+                                class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition flex items-center justify-center active:scale-95">
+                            <i data-lucide="skip-back" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="togglePlayback()" id="playPauseBtn"
+                                class="px-7 sm:px-8 py-3.5 rounded-full bg-white hover:bg-[#B8FF2C] text-black font-display font-extrabold text-sm sm:text-base flex items-center gap-2.5 shadow-xl transition active:scale-95">
+                            <i data-lucide="play" class="w-5 h-5 fill-current" id="playPauseIcon"></i>
+                            <span id="playPauseText">PLAY SONG</span>
+                        </button>
+                        <button onclick="nextTrack()" aria-label="Next Song"
+                                class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition flex items-center justify-center active:scale-95">
+                            <i data-lucide="skip-forward" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="toggleMute()" id="soundToggleBtn" title="Mute / Unmute"
+                                class="px-4 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition flex items-center gap-2 text-xs font-semibold">
+                            <i data-lucide="volume-2" class="w-4 h-4" id="soundIcon"></i>
+                            <span class="hidden sm:inline" id="soundLabel">Sound On</span>
+                        </button>
+                        <button onclick="triggerLocalAudioUpload()" title="Attach your own full MP3/M4A for this song"
+                                class="px-4 py-3.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-zinc-200 transition flex items-center gap-1.5 text-xs font-semibold">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Add MP3</span>
+                        </button>
+                        <a id="youtubeFullLink" href="https://www.youtube.com/results?search_query=One+Sun+One+Moon+Tamil+Jailer+2+Anirudh" target="_blank" rel="noopener noreferrer"
+                           class="px-4 py-3.5 rounded-full bg-[#FF2A85]/15 hover:bg-[#FF2A85] hover:text-white border border-[#FF2A85]/35 text-[#FF2A85] transition flex items-center gap-1.5 text-xs font-bold">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Full Song</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ordered Songs of the Year Tracklist (#1 - #4) -->
+            <div class="mt-10 pt-8 border-t border-white/10">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                    <div>
+                        <p class="font-mono-stat text-[11px] uppercase tracking-[0.22em] text-[#B8FF2C]">In Order • 2026 Playlist</p>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold mt-0.5">Songs of the Year</h3>
+                    </div>
+                    <p class="text-xs text-zinc-400">Click play on any track to listen live (30s official preview or attach your MP3).</p>
+                </div>
+
+                <div id="songList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- Songs injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 6: FAVORITE SINGERS OF 2026 (ORDERED #1 - #4)
+         ================================================================= -->
+    <section id="singers" class="relative z-10 w-full px-4 sm:px-8 lg:px-12 py-20">
+        <div class="w-full max-w-6xl mx-auto flex flex-col gap-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <p class="font-mono-stat text-xs uppercase tracking-[0.22em] text-[#FF2A85]">Top Voices on Repeat</p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-1">Favorite Singers</h2>
+                </div>
+                <p class="text-sm text-zinc-400 max-w-md">Ranked in order — the four artists who defined the 2026 soundtrack.</p>
+            </div>
+
+            <div id="singersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Singer cards injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 7: 2026 RECAP FOOTER
+         ================================================================= -->
+    <footer class="relative z-10 w-full border-t border-white/10 bg-black/60 backdrop-blur-xl py-14 px-5">
+        <div class="w-full max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+            <div>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold">That’s a Wrap on 2026.</h3>
+                <p class="text-sm text-zinc-400 mt-1">Every memory from 2026. 4 Songs of the Year • MJ, The Weeknd, Sai Abhyankkar & Anirudh.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#hero" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold flex items-center gap-2 transition">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                    <span>Back to Top</span>
+                </a>
+                <button onclick="restartExperience()" class="px-5 py-2.5 rounded-full bg-[#B8FF2C] hover:brightness-110 text-black text-xs font-extrabold flex items-center gap-2 transition">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Restart Experience</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+         FULL-SCREEN LIGHTBOX MODAL
+         ================================================================= -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 backdrop-blur-xl p-4 sm:p-8">
+        <button onclick="closeLightbox()" aria-label="Close Lightbox"
+                class="absolute top-5 right-5 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-[#FF2A85] text-white flex items-center justify-center transition">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <button onclick="prevMemory()" aria-label="Previous"
+                class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8FF2C] hover:text-black flex items-center justify-center transition">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+
+        <div class="max-w-[92vw] max-h-[86vh] flex flex-col items-center gap-3">
+            <img id="lightboxImage" src="" alt="Full view" class="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded-2xl shadow-2xl" />
+            <p id="lightboxCaption" class="font-mono-stat text-xs sm:text-sm text-zinc-300 text-center"></p>
+        </div>
+
+        <button onclick="nextMemory()" aria-label="Next"
+                class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-[#B8FF2C] hover:text-black flex items-center justify-center transition">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-zinc-900 border border-[#B8FF2C]/40 text-xs font-semibold text-white shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+        Notification
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Stylish Dark Gradient SVG Placeholders for Memory 01 -> 06
+        function createPlaceholderSVG(num, colorA, colorB) {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+                    <defs>
+                        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${colorA}" />
+                            <stop offset="100%" stop-color="${colorB}" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="1200" height="800" fill="url(#bg)"/>
+                    <rect x="60" y="60" width="1080" height="680" rx="36" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3" stroke-dasharray="12 12"/>
+                    <text x="600" y="380" text-anchor="middle" fill="rgba(255,255,255,0.92)" font-family="sans-serif" font-weight="800" font-size="84" letter-spacing="4">MEMORY ${num}</text>
+                    <text x="600" y="455" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="monospace" font-size="26">DROP OR UPLOAD YOUR PHOTO</text>
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        const galleryFiles = [
+            '1777817940591.png', '17917689429252164.jpg', '20260401_095650.jpg', '20260522_123931.jpg',
+            '25696.jpg', '29469.jpg', '29470.jpg', '34637.jpeg', '34646 (1).jpeg', '36072.jpeg',
+            '52255.jpeg', 'file_000000003d8c71fa90632376d6ab9d3a.png', 'IMG_2575.jpg', 'IMG_2845.jpg',
+            'IMG_2846.jpg', 'IMG_2879.jpg', 'IMG_3007.jpg', 'IMG-20250623-WA0012.jpg',
+            'IMG-20250624-WA0002.jpg', 'IMG20260101215406.jpg', 'IMG-20260331-WA0001.jpg',
+            'IMG-20260331-WA0006.jpg', 'IMG-20260401-WA0005.jpg', 'IMG-20260401-WA0017.jpg',
+            'IMG-20260401-WA0032.jpg', 'IMG-20260401-WA0033.jpg', 'IMG-20260401-WA0077.jpg',
+            'IMG-20260401-WA0091.jpg', 'IMG-20260401-WA0098(1).jpg', 'IMG-20260401-WA0118.jpg',
+            'IMG-20260401-WA0120.jpg', 'IMG-20260401-WA0135.jpg', 'IMG-20260401-WA0136.jpg',
+            'IMG-20260401-WA0146.jpg', 'IMG-20260402-WA0004.jpg', 'IMG-20260402-WA0010.jpg',
+            'IMG-20260402-WA0020.jpg', 'IMG-20260403-WA0015.jpg', 'IMG-20260501-WA0006.jpg',
+            'IMG-20260501-WA0007.jpg', 'IMG-20260503-WA0003.jpg', 'IMG-20260503-WA0102.jpg',
+            'IMG-20260522-WA0010.jpg', 'IMG-20260523-WA0022.jpg', 'IMG-20260523-WA0024.jpg',
+            'IMG-20260523-WA0039.jpg', 'IMG-20260523-WA0047.jpg', 'IMG-20260523-WA0075.jpg',
+            'IMG-20260620-WA0018.jpg', 'IMG-20260620-WA0020.jpg', 'IMG-20260620-WA0021.jpg',
+            'IMG-20260628-WA0113.jpg', 'IMG-20260628-WA0115.jpg', 'IMG-20260708-WA0006.jpg',
+            'IMG-20260708-WA0008.jpg', 'IMG-20260710-WA0101.jpg', 'IMG-20260710-WA0190.jpg',
+            'IMG-20260710-WA0192.jpg', 'IMG-20260710-WA0202.jpg', 'IMG-20260721-WA0045.jpg',
+            'IMG-20260721-WA0073.jpg', 'IMG-20260721-WA0091.jpg', 'IMG-20260815-WA0004.jpg',
+            'IMG-20260815-WA0007.jpg', 'IMG-20260815-WA0017.jpg', 'IMG-20260815-WA0028.jpg',
+            'IMG-20260825-WA0019.jpg', 'IMG-20261205-WA0050.jpg', 'Screenshot_20261231_212003_Gallery.jpg',
+            'Screenshot_20261231_212046_Gallery.jpg', 'Screenshot_20261231_212257_Gallery.jpg',
+            'Screenshot_20261231_212601_Instagram.jpg', 'Screenshot_20261231_212827_Gallery.jpg',
+            'Screenshot_20261231_231001_Instagram.jpg', 'Screenshot_20261231_231046_Instagram.jpg'
+        ];
+
+        const memories = galleryFiles.map((fileName, idx) => ({
+            title: `Memory ${String(idx + 1).padStart(2, '0')}`,
+            caption: fileName,
+            src: `2026 wrapped/${encodeURIComponent(fileName)}`
+        }));
+
+        let activeIndex = 0;
+        // Render Main Gallery Stage, Thumbnails & Dots
+        function renderGallery() {
+            const current = memories[activeIndex];
+            const stageImg = document.getElementById('stageImage');
+            stageImg.src = current.src;
+            stageImg.alt = current.title;
+
+            document.getElementById('stageCounter').textContent = String(activeIndex + 1).padStart(2, '0');
+            document.getElementById('stageTotal').textContent = memories.length;
+            document.getElementById('heroMemoryCount').textContent = String(memories.length).padStart(2, '0');
+            document.getElementById('stageTitle').textContent = current.title;
+            document.getElementById('stageCaption').textContent = current.caption;
+
+            // Update Lightbox if open
+            const lightboxImg = document.getElementById('lightboxImage');
+            lightboxImg.src = current.src;
+            document.getElementById('lightboxCaption').textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${memories.length} — ${current.title}: ${current.caption}`;
+
+            // Render Thumbnails
+            const strip = document.getElementById('thumbnailStrip');
+            strip.innerHTML = '';
+            memories.forEach((m, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => selectMemory(idx);
+                const isActive = idx === activeIndex;
+                btn.className = `relative shrink-0 w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border-2 transition-all ${
+                    isActive ? 'border-[#B8FF2C] scale-105 shadow-[0_0_20px_rgba(184,255,44,0.3)]' : 'border-white/15 opacity-60 hover:opacity-100'
+                }`;
+                const img = document.createElement('img');
+                img.src = m.src;
+                img.alt = m.title;
+                img.className = 'w-full h-full object-cover';
+                btn.appendChild(img);
+                strip.appendChild(btn);
+            });
+
+            // Render Dot Indicators
+            const dots = document.getElementById('dotIndicators');
+            dots.innerHTML = '';
+            memories.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.onclick = () => selectMemory(idx);
+                dot.className = `h-2 rounded-full transition-all ${
+                    idx === activeIndex ? 'w-7 bg-[#B8FF2C]' : 'w-2 bg-white/25 hover:bg-white/50'
+                }`;
+                dot.setAttribute('aria-label', `Go to memory ${idx + 1}`);
+                dots.appendChild(dot);
+            });
+        }
+
+        function selectMemory(idx) {
+            activeIndex = (idx + memories.length) % memories.length;
+            renderGallery();
+        }
+        function nextMemory() { selectMemory(activeIndex + 1); }
+        function prevMemory() { selectMemory(activeIndex - 1); }
+
+        // Keyboard Arrow & Escape Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextMemory();
+            else if (e.key === 'ArrowLeft') prevMemory();
+            else if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Touch Swipe Support on Gallery Stage
+        let touchStartX = 0;
+        const stageEl = document.getElementById('galleryStage');
+        stageEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        stageEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 45) {
+                if (diff < 0) nextMemory();
+                else prevMemory();
+            }
+        }, { passive: true });
+
+        // Drag & Drop Uploads onto Stage
+        function handleDragOver(e) {
+            e.preventDefault();
+            stageEl.classList.add('drag-active');
+        }
+        function handleDragLeave() {
+            stageEl.classList.remove('drag-active');
+        }
+        function handleDrop(e) {
+            e.preventDefault();
+            stageEl.classList.remove('drag-active');
+            const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+            if (!files.length) return;
+            if (files.length === 1) loadSingleFile(files[0], activeIndex);
+            else loadBulkFiles(files.slice(0, memories.length));
+        }
+
+        function loadSingleFile(file, idx) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                memories[idx].src = e.target.result;
+                memories[idx].caption = `Uploaded • ${file.name}`;
+                renderGallery();
+                showToast(`Updated Memory 0${idx + 1}`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadBulkFiles(files) {
+            let loaded = 0;
+            files.forEach((file, i) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    memories[i].src = e.target.result;
+                    memories[i].caption = `Uploaded • ${file.name}`;
+                    loaded++;
+                    if (loaded === files.length) {
+                        activeIndex = 0;
+                        renderGallery();
+                        showToast(`Loaded ${files.length} photo${files.length > 1 ? 's' : ''} into Gallery!`);
+                        document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Lightbox Controls
+        function openLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderGallery();
+        }
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =============================================================
+        // SONGS OF THE YEAR, FAVORITE SINGERS & REAL AUDIO PLAYER
+        // =============================================================
+        const songsOfTheYear = [
+            {
+                id: 'tere-naam',
+                rank: 1,
+                title: 'One Sun One Moon (Tamil)',
+                vinylLines: ['ONE SUN', 'ONE MOON'],
+                artist: 'Anirudh Ravichander, M.S Krsna, Super Subu & HEISENBERG',
+                shortArtist: 'Anirudh',
+                album: 'Jailer 2 (2026) • Tamil',
+                tag: 'Tere Naam • Anthem #1',
+                itunesLookupId: '1841315570',
+                searchQuery: 'One Sun One Moon Jailer 2 Tamil Anirudh',
+                fallbackQuery: 'One Sun One Moon Anirudh Tamil',
+                matchKeywords: ['one sun one moon'],
+                preferKeywords: ['tamil', 'super subu', 'heisenberg', 'krsna'],
+                excludeKeywords: ['telugu', 'hindi', 'malayalam', 'kannada', 'karaoke', 'instrumental', 'dialogue'],
+                youtubeUrl: 'https://www.youtube.com/results?search_query=One+Sun+One+Moon+Tamil+Jailer+2+Anirudh',
+                previewUrl: null,
+                localUrl: null,
+                artworkUrl: null,
+                lookupDone: false,
+                lookupPromise: null
+            },
+            {
+                id: 'maayangal-saathiyam',
+                rank: 2,
+                title: 'Maayangal Saathiyam',
+                vinylLines: ['MAAYANGAL', 'SAATHIYAM'],
+                artist: 'Sushin Shyam, Rockzane & Kaber Vasuki',
+                shortArtist: 'Sushin Shyam',
+                album: 'Scene (2026)',
+                tag: 'On Repeat • Scene',
+                searchQuery: 'Maayangal Saathiyam Sushin Shyam',
+                fallbackQuery: 'Maayangal Saathiyam',
+                matchKeywords: ['maayangal', 'saathiyam'],
+                excludeKeywords: ['karaoke', 'instrumental'],
+                youtubeUrl: 'https://www.youtube.com/results?search_query=Maayangal+Saathiyam+Scene+Sushin+Shyam',
+                previewUrl: null,
+                localUrl: null,
+                artworkUrl: null,
+                lookupDone: false,
+                lookupPromise: null
+            },
+            {
+                id: 'veezha-veera',
+                rank: 3,
+                title: 'Veezha Veera',
+                vinylLines: ['VEEZHA', 'VEERA'],
+                artist: 'Sai Abhyankkar, Tippu & Arun Srinivasan',
+                shortArtist: 'Sai Abhyankkar',
+                album: 'OM – Chapter 1: Udhiram',
+                tag: 'High-Energy Banger',
+                searchQuery: 'Veezha Veera Sai Abhyankkar',
+                fallbackQuery: 'Veezha Veera',
+                matchKeywords: ['veezha', 'veera'],
+                excludeKeywords: ['karaoke', 'instrumental'],
+                youtubeUrl: 'https://www.youtube.com/results?search_query=Veezha+Veera+Sai+Abhyankkar',
+                previewUrl: null,
+                localUrl: null,
+                artworkUrl: null,
+                lookupDone: false,
+                lookupPromise: null
+            },
+            {
+                id: 'nallaru-po',
+                rank: 4,
+                title: 'Nallaru Po',
+                vinylLines: ['NALLARU', 'PO'],
+                artist: 'Sai Abhyankkar, Tippu & Mohit Chauhan',
+                shortArtist: 'Sai Abhyankkar',
+                album: 'Dude (2025)',
+                tag: 'Late-Night Feel',
+                searchQuery: 'Nallaru Po Sai Abhyankkar Dude',
+                fallbackQuery: 'Nallaru Po',
+                matchKeywords: ['nallaru', 'po'],
+                excludeKeywords: ['karaoke', 'instrumental'],
+                youtubeUrl: 'https://www.youtube.com/results?search_query=Nallaru+Po+Dude+Sai+Abhyankkar',
+                previewUrl: null,
+                localUrl: null,
+                artworkUrl: null,
+                lookupDone: false,
+                lookupPromise: null
+            }
+        ];
+
+        const favoriteSingers = [
+            {
+                id: 'mj',
+                rank: 1,
+                name: 'Michael Jackson',
+                shortName: 'MJ',
+                initials: 'MJ',
+                role: 'King of Pop • Global Icon',
+                sampleTitle: 'Billie Jean',
+                accent: '#B8FF2C',
+                gradient: 'from-[#B8FF2C]/35 via-zinc-900 to-black',
+                searchQuery: 'Billie Jean Michael Jackson',
+                fallbackQuery: 'Michael Jackson Billie Jean',
+                matchKeywords: ['billie jean'],
+                excludeKeywords: ['karaoke', 'tribute', 'cover', 'remix'],
+                youtubeUrl: 'https://www.youtube.com/results?search_query=Michael+Jackson+Billie+Jean',
+                previewUrl: null,
+                localUrl: null,
+                artworkUrl: null,
+                lookupDone: false,
+                lookupPromise: null
+            },
+            {
+                id: 'weeknd',
+                rank: 2,
+                name: 'The Weeknd',
+                shortName: 'The Weeknd',
+                initials: 'TW',
+                role: 'Synth-Pop & R&B • Abel Tesfaye',
+                sampleTitle: 'Blinding Lights',
+                accent: '#FF2A85',
+                gradient: 'from-[#FF2A85]/35 via-zinc-900 to-black',
+                searchQuery: 'Blinding Lights The Weeknd',
+                fallbackQuery: 'The Weeknd Blinding Lights',
+                matchKeywords: ['blinding lights'],
+                excludeKeywords: ['karaoke', 'cover', 'instrumental'],
+                youtubeUrl: 'https://www.youtube.com/results?search_query=The+Weeknd+Blinding+Lights',
+                previewUrl: null,
+                localUrl: null,
+                artworkUrl: null,
+                lookupDone: false,
+                lookupPromise: null
+            },
+            {
+                id: 'sai-abhyankkar',
+                rank: 3,
+                name: 'Sai Abhyankkar',
+                shortName: 'Sai Abhyankkar',
+                initials: 'SA',
+                role: 'Composer & Vocalist • Dude, OM',
+                sampleTitle: 'Katchi Sera',
+                accent: '#38BDF8',
+                gradient: 'from-sky-400/35 via-zinc-900 to-black',
+                searchQuery: 'Katchi Sera Sai Abhyankkar',
+                fallbackQuery: 'Sai Abhyankkar Katchi Sera',
+                matchKeywords: ['katchi sera'],
+                excludeKeywords: ['karaoke', 'cover', 'instrumental'],
+                youtubeUrl: 'https://www.youtube.com/results?search_query=Sai+Abhyankkar+Katchi+Sera',
+                previewUrl: null,
+                localUrl: null,
+                artworkUrl: null,
+                lookupDone: false,
+                lookupPromise: null
+            },
+            {
+                id: 'anirudh',
+                rank: 4,
+                name: 'Anirudh Ravichander',
+                shortName: 'Anirudh',
+                initials: 'AR',
+                role: 'Kollywood Rockstar • Composer',
+                sampleTitle: 'Hukum',
+                accent: '#C084FC',
+                gradient: 'from-purple-500/35 via-zinc-900 to-black',
+                searchQuery: 'Hukum Jailer Anirudh Ravichander',
+                fallbackQuery: 'Hukum Anirudh',
+                matchKeywords: ['hukum'],
+                excludeKeywords: ['karaoke', 'cover', 'instrumental'],
+                youtubeUrl: 'https://www.youtube.com/results?search_query=Anirudh+Ravichander+Hukum',
+                previewUrl: null,
+                localUrl: null,
+                artworkUrl: null,
+                lookupDone: false,
+                lookupPromise: null
+            }
+        ];
+
+        const audioEl = document.getElementById('songAudio');
+        let activeSourceType = 'song'; // 'song' | 'singer'
+        let activeTrackIndex = 0;
+        let activeSingerIndex = -1;
+        let isPlaying = false;
+        let isMuted = false;
+
+        // Build 20 Equalizer Bars
+        const waveformContainer = document.getElementById('waveformContainer');
+        for (let i = 0; i < 20; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'wave-bar';
+            bar.style.animationDelay = `${(i % 7) * 0.11}s`;
+            bar.style.animationDuration = `${0.6 + (i % 5) * 0.15}s`;
+            waveformContainer.appendChild(bar);
+        }
+
+        function formatTime(seconds) {
+            if (!isFinite(seconds) || seconds < 0) return '0:00';
+            const s = Math.floor(seconds);
+            return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+        }
+
+        function getActiveItem() {
+            return activeSourceType === 'singer' && activeSingerIndex >= 0
+                ? favoriteSingers[activeSingerIndex]
+                : songsOfTheYear[activeTrackIndex];
+        }
+
+        function pickBestItunesMatch(results, item) {
+            const playable = (results || []).filter(r => r && r.previewUrl);
+            if (!playable.length) return null;
+
+            const scored = playable.map(r => {
+                const name = (r.trackName || '').toLowerCase();
+                const artist = (r.artistName || '').toLowerCase();
+                const collection = (r.collectionName || '').toLowerCase();
+                const combined = `${name} ${artist} ${collection}`;
+                let score = 0;
+                (item.matchKeywords || []).forEach(kw => {
+                    if (name.includes(kw)) score += 10;
+                    else if (artist.includes(kw)) score += 2;
+                });
+                (item.preferKeywords || []).forEach(kw => {
+                    if (combined.includes(kw)) score += 6;
+                });
+                (item.excludeKeywords || []).forEach(kw => {
+                    if (combined.includes(kw)) score -= 12;
+                });
+                if (item.shortArtist && artist.includes(item.shortArtist.toLowerCase())) score += 5;
+                if (name.length < 36) score += 1;
+                return { r, score };
+            });
+
+            scored.sort((a, b) => b.score - a.score);
+            return scored[0].r;
+        }
+
+        function jsonpItunes(url) {
+            return new Promise((resolve, reject) => {
+                const cbName = '__itunesCb_' + Math.random().toString(36).slice(2);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('iTunes JSONP timeout'));
+                }, 8000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    resolve(data);
+                };
+                script.onerror = () => {
+                    cleanup();
+                    reject(new Error('iTunes JSONP error'));
+                };
+                script.src = `${url}&callback=${cbName}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchItunesJson(url) {
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return await res.json();
+            } catch {
+                return await jsonpItunes(url);
+            }
+        }
+
+        async function queryItunes(term) {
+            const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&limit=10&country=IN`;
+            return await fetchItunesJson(url);
+        }
+
+        function resolveTrackMetadata(item) {
+            if (item.lookupDone) return Promise.resolve(item);
+            if (item.lookupPromise) return item.lookupPromise;
+
+            item.lookupPromise = (async () => {
+                try {
+                    let match = null;
+                    if (item.itunesLookupId) {
+                        const lookupUrl = `https://itunes.apple.com/lookup?id=${encodeURIComponent(item.itunesLookupId)}&entity=song&country=IN`;
+                        const lookupData = await fetchItunesJson(lookupUrl);
+                        match = pickBestItunesMatch(lookupData && lookupData.results, item);
+                    }
+                    if (!match) {
+                        const data = await queryItunes(item.searchQuery);
+                        match = pickBestItunesMatch(data && data.results, item);
+                    }
+                    if (!match && item.fallbackQuery) {
+                        const data = await queryItunes(item.fallbackQuery);
+                        match = pickBestItunesMatch(data && data.results, item);
+                    }
+                    if (match) {
+                        item.previewUrl = match.previewUrl;
+                        item.artworkUrl = (match.artworkUrl100 || '').replace('100x100bb', '600x600bb');
+                        if (match.trackViewUrl) item.appleMusicUrl = match.trackViewUrl;
+                    }
+                } catch (err) {
+                    // Graceful offline fallback handled in UI
+                } finally {
+                    item.lookupDone = true;
+                    item.lookupPromise = null;
+                    renderMusicUI();
+                }
+                return item;
+            })();
+
+            return item.lookupPromise;
+        }
+
+        function renderSongList() {
+            const container = document.getElementById('songList');
+            container.innerHTML = '';
+            songsOfTheYear.forEach((song, idx) => {
+                const isActive = activeSourceType === 'song' && activeTrackIndex === idx;
+                const isThisPlaying = isActive && isPlaying;
+                const row = document.createElement('div');
+                row.className = `flex items-center gap-3.5 p-3.5 rounded-2xl border transition cursor-pointer ${
+                    isActive
+                        ? 'bg-white/10 border-[#B8FF2C]/55 shadow-[0_0_25px_rgba(184,255,44,0.14)]'
+                        : 'bg-white/[0.04] border-white/10 hover:bg-white/[0.08]'
+                }`;
+                row.onclick = () => selectAndPlaySong(idx);
+
+                const rank = document.createElement('span');
+                rank.className = `font-mono-stat text-sm font-bold w-6 text-center shrink-0 ${isActive ? 'text-[#B8FF2C]' : 'text-zinc-400'}`;
+                rank.textContent = String(song.rank).padStart(2, '0');
+
+                const thumb = document.createElement('div');
+                thumb.className = 'w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-gradient-to-tr from-[#1E40FF] via-[#FF2A85] to-[#B8FF2C] flex items-center justify-center';
+                if (song.artworkUrl) {
+                    const img = document.createElement('img');
+                    img.src = song.artworkUrl;
+                    img.alt = song.title;
+                    img.className = 'w-full h-full object-cover';
+                    thumb.appendChild(img);
+                } else {
+                    const icon = document.createElement('i');
+                    icon.setAttribute('data-lucide', 'music');
+                    icon.className = 'w-5 h-5 text-white';
+                    thumb.appendChild(icon);
+                }
+
+                const meta = document.createElement('div');
+                meta.className = 'min-w-0 flex-1';
+                const title = document.createElement('p');
+                title.className = 'font-display font-bold text-sm sm:text-base truncate';
+                title.textContent = song.title;
+                const sub = document.createElement('p');
+                sub.className = 'text-xs text-zinc-400 truncate';
+                sub.textContent = `${song.artist} • ${song.album}`;
+                meta.appendChild(title);
+                meta.appendChild(sub);
+
+                const playBtn = document.createElement('button');
+                playBtn.type = 'button';
+                playBtn.setAttribute('aria-label', isThisPlaying ? `Pause ${song.title}` : `Play ${song.title}`);
+                playBtn.className = `w-10 h-10 rounded-full shrink-0 flex items-center justify-center transition active:scale-95 ${
+                    isThisPlaying
+                        ? 'bg-[#B8FF2C] text-black'
+                        : 'bg-white/10 hover:bg-[#B8FF2C] hover:text-black text-white'
+                }`;
+                playBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    selectAndPlaySong(idx);
+                };
+                const pIcon = document.createElement('i');
+                pIcon.setAttribute('data-lucide', isThisPlaying ? 'pause' : 'play');
+                pIcon.className = 'w-4 h-4 fill-current';
+                playBtn.appendChild(pIcon);
+
+                row.appendChild(rank);
+                row.appendChild(thumb);
+                row.appendChild(meta);
+                row.appendChild(playBtn);
+                container.appendChild(row);
+            });
+        }
+
+        function renderSingersGrid() {
+            const grid = document.getElementById('singersGrid');
+            grid.innerHTML = '';
+            favoriteSingers.forEach((singer, idx) => {
+                const isActive = activeSourceType === 'singer' && activeSingerIndex === idx;
+                const isThisPlaying = isActive && isPlaying;
+                const card = document.createElement('div');
+                card.className = `rounded-3xl border p-5 bg-gradient-to-b ${singer.gradient} backdrop-blur-xl flex flex-col items-center text-center gap-4 transition ${
+                    isActive
+                        ? 'border-[#B8FF2C]/60 shadow-[0_20px_50px_-15px_rgba(184,255,44,0.28)]'
+                        : 'border-white/12 hover:border-white/30'
+                }`;
+
+                const topRow = document.createElement('div');
+                topRow.className = 'w-full flex items-center justify-between';
+                const rankBadge = document.createElement('span');
+                rankBadge.className = 'px-2.5 py-1 rounded-full bg-black/50 border border-white/15 font-mono-stat text-[11px] font-bold';
+                rankBadge.style.color = singer.accent;
+                rankBadge.textContent = `#0${singer.rank}`;
+                const roleTag = document.createElement('span');
+                roleTag.className = 'font-mono-stat text-[10px] uppercase tracking-widest text-zinc-400';
+                roleTag.textContent = singer.shortName === 'MJ' ? 'Legend' : '2026 Fav';
+                topRow.appendChild(rankBadge);
+                topRow.appendChild(roleTag);
+
+                const avatar = document.createElement('div');
+                avatar.className = 'w-28 h-28 rounded-full overflow-hidden border-2 flex items-center justify-center bg-zinc-950 shadow-xl';
+                avatar.style.borderColor = singer.accent;
+                if (singer.artworkUrl) {
+                    const img = document.createElement('img');
+                    img.src = singer.artworkUrl;
+                    img.alt = singer.name;
+                    img.className = 'w-full h-full object-cover';
+                    avatar.appendChild(img);
+                } else {
+                    const init = document.createElement('span');
+                    init.className = 'font-display text-3xl font-extrabold';
+                    init.style.color = singer.accent;
+                    init.textContent = singer.initials;
+                    avatar.appendChild(init);
+                }
+
+                const info = document.createElement('div');
+                info.className = 'space-y-1';
+                const nameEl = document.createElement('h3');
+                nameEl.className = 'font-display text-xl font-extrabold leading-tight';
+                nameEl.textContent = singer.name;
+                const roleEl = document.createElement('p');
+                roleEl.className = 'text-xs text-zinc-300';
+                roleEl.textContent = singer.role;
+                info.appendChild(nameEl);
+                info.appendChild(roleEl);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `mt-auto w-full py-2.5 px-4 rounded-full text-xs font-display font-extrabold flex items-center justify-center gap-2 transition active:scale-95 ${
+                    isThisPlaying
+                        ? 'bg-[#B8FF2C] text-black'
+                        : 'bg-white/10 hover:bg-white hover:text-black border border-white/15 text-white'
+                }`;
+                btn.onclick = () => selectAndPlaySinger(idx);
+                const icon = document.createElement('i');
+                icon.setAttribute('data-lucide', isThisPlaying ? 'pause' : 'play');
+                icon.className = 'w-3.5 h-3.5 fill-current';
+                const label = document.createElement('span');
+                label.textContent = isThisPlaying ? `Pause • ${singer.sampleTitle}` : `Play • ${singer.sampleTitle}`;
+                btn.appendChild(icon);
+                btn.appendChild(label);
+
+                card.appendChild(topRow);
+                card.appendChild(avatar);
+                card.appendChild(info);
+                card.appendChild(btn);
+                grid.appendChild(card);
+            });
+        }
+
+        function renderMusicUI() {
+            const item = getActiveItem();
+            const isSinger = activeSourceType === 'singer';
+
+            const card = document.getElementById('musicCard');
+            card.classList.toggle('is-playing', isPlaying);
+
+            document.getElementById('nowPlayingBadge').textContent = isSinger
+                ? `Fav Singer #${item.rank} • Top Track`
+                : `Songs of the Year • #${item.rank} of ${songsOfTheYear.length}`;
+            document.getElementById('nowPlayingTitle').textContent = isSinger ? item.sampleTitle : item.title;
+            document.getElementById('nowPlayingArtist').textContent = isSinger ? item.name : item.artist;
+            document.getElementById('nowPlayingAlbum').textContent = isSinger ? item.role : item.album;
+            document.getElementById('nowPlayingTag').textContent = isSinger ? `Fav Singer • ${item.shortName}` : item.tag;
+
+            document.getElementById('vinylRank').textContent = isSinger ? `Singer #${item.rank}` : `#${item.rank} Track`;
+            const vTitle = document.getElementById('vinylTitle');
+            vTitle.textContent = '';
+            const lines = isSinger ? [item.sampleTitle.toUpperCase()] : item.vinylLines;
+            lines.forEach((line, i) => {
+                if (i > 0) vTitle.appendChild(document.createElement('br'));
+                vTitle.appendChild(document.createTextNode(line));
+            });
+            document.getElementById('vinylArtist').textContent = isSinger ? item.shortName : item.shortArtist;
+
+            const vinylImg = document.getElementById('vinylArtwork');
+            if (item.artworkUrl) {
+                vinylImg.src = item.artworkUrl;
+                vinylImg.alt = isSinger ? item.sampleTitle : item.title;
+                vinylImg.classList.remove('hidden');
+            } else {
+                vinylImg.classList.add('hidden');
+            }
+
+            const statusPill = document.getElementById('audioStatusPill');
+            if (item.localUrl) {
+                statusPill.textContent = isPlaying ? 'Playing Local Audio' : 'Local Audio Ready';
+            } else if (item.previewUrl) {
+                statusPill.textContent = isPlaying ? 'Playing Official Preview' : 'Official Preview Ready';
+            } else if (!item.lookupDone) {
+                statusPill.textContent = 'Finding audio preview...';
+            } else {
+                statusPill.textContent = 'No preview found — Add MP3 or Full Song';
+            }
+
+            const ytLink = document.getElementById('youtubeFullLink');
+            ytLink.href = item.youtubeUrl;
+
+            const playBtn = document.getElementById('playPauseBtn');
+            playBtn.innerHTML = `<i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-5 h-5 fill-current" id="playPauseIcon"></i><span id="playPauseText">${isPlaying ? 'PAUSE SONG' : 'PLAY SONG'}</span>`;
+
+            const soundBtn = document.getElementById('soundToggleBtn');
+            soundBtn.innerHTML = `<i data-lucide="${isMuted ? 'volume-x' : 'volume-2'}" class="w-4 h-4" id="soundIcon"></i><span class="hidden sm:inline" id="soundLabel">${isMuted ? 'Muted' : 'Sound On'}</span>`;
+
+            renderSongList();
+            renderSingersGrid();
+            lucide.createIcons();
+        }
+
+        async function playActiveItem() {
+            const item = getActiveItem();
+            const title = activeSourceType === 'singer' ? `${item.sampleTitle} (${item.name})` : item.title;
+
+            if (!item.localUrl && !item.previewUrl) {
+                document.getElementById('audioStatusPill').textContent = 'Loading audio...';
+                await resolveTrackMetadata(item);
+            }
+
+            const src = item.localUrl || item.previewUrl;
+            if (!src) {
+                isPlaying = false;
+                renderMusicUI();
+                showToast(`Could not load preview for "${title}". Click "Add MP3" or "Full Song"!`);
+                return;
+            }
+
+            if (audioEl.getAttribute('data-src') !== src) {
+                audioEl.src = src;
+                audioEl.setAttribute('data-src', src);
+                audioEl.currentTime = 0;
+            }
+            audioEl.muted = isMuted;
+
+            try {
+                await audioEl.play();
+                isPlaying = true;
+                showToast(`Now playing: ${title}`);
+            } catch (err) {
+                isPlaying = false;
+                showToast(`Tap Play again to start "${title}"`);
+            }
+            renderMusicUI();
+        }
+
+        function pauseActiveItem() {
+            audioEl.pause();
+            isPlaying = false;
+            renderMusicUI();
+        }
+
+        function togglePlayback() {
+            if (isPlaying) pauseActiveItem();
+            else playActiveItem();
+        }
+
+        function selectAndPlaySong(idx) {
+            if (activeSourceType === 'song' && activeTrackIndex === idx && isPlaying) {
+                pauseActiveItem();
+                return;
+            }
+            activeSourceType = 'song';
+            activeTrackIndex = (idx + songsOfTheYear.length) % songsOfTheYear.length;
+            renderMusicUI();
+            playActiveItem();
+        }
+
+        function selectAndPlaySinger(idx) {
+            if (activeSourceType === 'singer' && activeSingerIndex === idx && isPlaying) {
+                pauseActiveItem();
+                return;
+            }
+            activeSourceType = 'singer';
+            activeSingerIndex = idx;
+            renderMusicUI();
+            playActiveItem();
+        }
+
+        function nextTrack() {
+            activeSourceType = 'song';
+            activeTrackIndex = (activeTrackIndex + 1) % songsOfTheYear.length;
+            renderMusicUI();
+            if (isPlaying) playActiveItem();
+        }
+
+        function prevTrack() {
+            activeSourceType = 'song';
+            activeTrackIndex = (activeTrackIndex - 1 + songsOfTheYear.length) % songsOfTheYear.length;
+            renderMusicUI();
+            if (isPlaying) playActiveItem();
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            audioEl.muted = isMuted;
+            renderMusicUI();
+        }
+
+        function seekTrack(e) {
+            if (!isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            audioEl.currentTime = ratio * audioEl.duration;
+            updateTrackProgressUI();
+        }
+
+        function updateTrackProgressUI() {
+            const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 30;
+            const cur = isFinite(audioEl.currentTime) ? audioEl.currentTime : 0;
+            const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+            document.getElementById('trackProgressFill').style.width = `${pct}%`;
+            document.getElementById('trackCurrentTime').textContent = formatTime(cur);
+            document.getElementById('trackTotalTime').textContent = formatTime(dur);
+        }
+
+        function triggerLocalAudioUpload() {
+            document.getElementById('localAudioInput').click();
+        }
+
+        function handleLocalAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const item = getActiveItem();
+            if (item.localUrl) URL.revokeObjectURL(item.localUrl);
+            item.localUrl = URL.createObjectURL(file);
+            event.target.value = '';
+            showToast(`Loaded "${file.name}" for ${activeSourceType === 'singer' ? item.sampleTitle : item.title}`);
+            playActiveItem();
+        }
+
+        // Sync UI with real HTML5 audio events
+        audioEl.addEventListener('timeupdate', updateTrackProgressUI);
+        audioEl.addEventListener('loadedmetadata', updateTrackProgressUI);
+        audioEl.addEventListener('play', () => {
+            isPlaying = true;
+            renderMusicUI();
+        });
+        audioEl.addEventListener('pause', () => {
+            isPlaying = false;
+            renderMusicUI();
+        });
+        audioEl.addEventListener('ended', () => {
+            if (activeSourceType === 'song') {
+                activeTrackIndex = (activeTrackIndex + 1) % songsOfTheYear.length;
+                renderMusicUI();
+                playActiveItem();
+            } else {
+                isPlaying = false;
+                renderMusicUI();
+            }
+        });
+        audioEl.addEventListener('error', () => {
+            isPlaying = false;
+            renderMusicUI();
+            showToast('Audio playback failed — try "Add MP3" or "Full Song"');
+        });
+
+        function restartExperience() {
+            activeIndex = 0;
+            renderGallery();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('Restarted 2026 Wrapped ✨');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('opacity-0', 'pointer-events-none'), 2500);
+        }
+
+        // Initial Render & Quietly Prefetch Official Audio Previews + Artwork
+        renderGallery();
+        renderMusicUI();
+        updateTrackProgressUI();
+        songsOfTheYear.forEach(s => resolveTrackMetadata(s));
+        favoriteSingers.forEach(s => resolveTrackMetadata(s));
+    </script>
+</body>
+</html>
