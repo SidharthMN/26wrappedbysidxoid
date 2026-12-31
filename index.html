@@ -147,7 +147,7 @@
             </div>
 
             <!-- Main Bold Display Headline -->
-            <h1 class="font-display font-extrabold text-[clamp(3.2rem,11vw,9.5rem)] leading-[0.88] tracking-tighter bg-gradient-to-r from-[#B8FF2C] via-white to-[#FF2A85] bg-clip-text text-transparent">
+            <h1 class="font-display font-extrabold text-[clamp(1.8rem,10.5vw,9.5rem)] leading-[0.88] tracking-tighter bg-gradient-to-r from-[#B8FF2C] via-white to-[#FF2A85] bg-clip-text text-transparent">
                 2026<br/>WRAPPED
             </h1>
 
@@ -507,8 +507,13 @@
     </div>
 
     <script>
-        // Initialize Icons
-        lucide.createIcons();
+        function createIconsIfAvailable() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        createIconsIfAvailable();
 
         // Stylish Dark Gradient SVG Placeholders for Memory 01 -> 06
         function createPlaceholderSVG(num, colorA, colorB) {
@@ -1217,7 +1222,7 @@
 
             renderSongList();
             renderSingersGrid();
-            lucide.createIcons();
+            createIconsIfAvailable();
         }
 
         async function playActiveItem() {
